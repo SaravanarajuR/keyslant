@@ -1,0 +1,302 @@
+# ============================================================================
+#  KeySlant configuration
+# ============================================================================
+#  EASIEST: click Settings in the KeySlant window's menu bar to open the
+#  Settings window: click keys to show/hide them, drag keys to move them,
+#  change colors/sizes with live preview, then click Save. (Save rewrites this
+#  file with shorter comments; README.md documents every option.)
+#
+#  KeySlant only READS this file, except when you click Save in Settings.
+#  It re-reads it about once per second when the
+#  file's modified time changes, so just save and watch the window update.
+#  If something is wrong, the error (with line number) is shown in the window
+#  and printed to the console; fix it and save again.
+#
+#  If this file is missing, KeySlant uses a built-in copy of exactly this file.
+#
+#  Colors: "#RRGGBB", "#RRGGBBAA" (with alpha) or "#RGB".
+# ============================================================================
+
+[window]
+# Initial window size in pixels (OBS captures these pixels). The window can be
+# resized freely; the whole layout scales proportionally to fit.
+width = 640
+height = 360
+# Multiplies width/height above (e.g. 1.5 -> 960x540). Handy for quick upscaling.
+scale = 1.0
+# Keep the KeySlant window above other windows. Can also be toggled from the
+# KeySlant window's menu bar (that toggle is not saved).
+always_on_top = false
+# Maximum redraws per second. KeySlant only redraws when something changes or a
+# fade is running, so when idle it uses ~0% CPU regardless of this value.
+fps_cap = 60
+# Solid background. #00FF00 is ideal for an OBS Chroma Key filter.
+# Use "#000000" with a Luma Key / Color Key instead if green fringes bother you.
+background_color = "#00FF00"
+# How many times per second the whitelisted keys are polled (10..1000).
+poll_hz = 120
+# Empty space around the layout, in key units.
+padding = 0.35
+# Menu bar at the top of the KeySlant window (Settings, Always on top, Hide menu).
+# Press M while the KeySlant window is focused to hide / show it at any time.
+# It is part of the window frame, so OBS (Client Area) does not capture it.
+show_menu = true
+
+[style]
+outline_color = "#FFFFFF"
+# Outline width and corner radius are in pixels for a standard 1x1 key drawn
+# 64 px tall; they scale along with everything else.
+outline_thickness = 2.0
+corner_radius = 8.0
+# Fill and label colors while a key is held.
+pressed_fill_color = "#FFFFFF"
+pressed_text_color = "#141418"
+# Label color while idle (outline only).
+idle_text_color = "#FFFFFF"
+# Fade from pressed back to outline after release, in milliseconds (0 = instant).
+fade_ms = 80
+# Keycap slant in degrees (positive leans right, 0 = upright rectangles).
+slant_angle = 12.0
+# true = idle keys are invisible; keys appear only while pressed (and fade out).
+show_only_when_pressed = false
+# Smooth edges. false gives hard pixel edges -> perfectly clean chroma key,
+# slightly jagged look.
+antialias = true
+# Label size as a fraction of the key height. Long labels shrink to fit.
+font_size = 0.42
+# Bundled font is Saira Italic (variable). Weight 100..900, width 50..125.
+font_weight = 700
+font_width = 100
+
+[mouse]
+# Mouse graphic: left, right and middle buttons plus scroll arrows.
+# Enabling it adds Mouse1/Mouse2/Mouse3 to the polled whitelist.
+enabled = true
+# Position and size in key units (same grid as the keys below).
+x = 7.85
+y = 0.0
+w = 2.2
+h = 3.3
+# Scroll indicator mode (see README "Mouse wheel"):
+#   "off"       - no scroll indicator.
+#   "focused"   - only while the KeySlant window is focused (safe default;
+#                 does nothing while you are in-game).
+#   "raw_input" - also works while the game is focused. Uses Windows Raw Input
+#                 (not a hook) on a private hidden window. Off by default because
+#                 Windows then delivers every mouse packet (incl. movement) to
+#                 KeySlant; only the wheel bit is read, the rest is discarded.
+scroll = "focused"
+# How long a scroll arrow stays lit before it starts fading, in milliseconds.
+scroll_flash_ms = 120
+
+# ============================================================================
+#  KEYS
+# ============================================================================
+#  Each [[keys]] block is one keycap. ONLY enabled keys are ever polled.
+#
+#    label   = text drawn on the keycap
+#    key     = which key it shows. Names: "A".."Z", "0".."9", "F1".."F24",
+#              "Shift", "LShift", "RShift", "Ctrl", "LCtrl", "RCtrl", "Alt",
+#              "LAlt", "RAlt", "Space", "Tab", "CapsLock", "Esc", "Enter",
+#              "Backspace", "Up", "Down", "Left", "Right", "Grave" (`~),
+#              "Minus", "Equals", "LBracket", "RBracket", "Backslash",
+#              "Semicolon", "Quote", "Comma", "Period", "Slash", "Win",
+#              "Insert", "Delete", "Home", "End", "PageUp", "PageDown",
+#              "Mouse1" (left), "Mouse2" (right), "Mouse3" (middle),
+#              "Mouse4", "Mouse5" (side buttons)
+#    x, y    = top-left position in key units (1.0 = one standard key)
+#    w, h    = size in key units (default 1.0 x 1.0)
+#    enabled = false hides it AND stops polling it (default true)
+#
+#  Grid used below: keys are 1.0 wide with a 0.15 gap, so each column is
+#  1.15 apart and each row is 1.15 apart.
+#
+#  To ADD a key: copy a block, change label/key, pick a free x/y. Example:
+#    [[keys]]
+#    label = "T"
+#    key = "T"
+#    x = 6.9
+#    y = 0
+# ============================================================================
+
+# ---- Row 1 (offset right of row 2) ----------------------------------------
+[[keys]]
+label = "Q"
+key = "Q"
+x = 2.3
+y = 0
+
+[[keys]]
+label = "W"
+key = "W"
+x = 3.45
+y = 0
+
+[[keys]]
+label = "E"
+key = "E"
+x = 4.6
+y = 0
+
+[[keys]]
+label = "R"
+key = "R"
+x = 5.75
+y = 0
+
+# ---- Row 2 -----------------------------------------------------------------
+[[keys]]
+label = "Shift"
+key = "Shift"
+x = 0
+y = 1.15
+w = 1.75
+
+[[keys]]
+label = "A"
+key = "A"
+x = 1.9
+y = 1.15
+
+[[keys]]
+label = "S"
+key = "S"
+x = 3.05
+y = 1.15
+
+[[keys]]
+label = "D"
+key = "D"
+x = 4.2
+y = 1.15
+
+[[keys]]
+label = "F"
+key = "F"
+x = 5.35
+y = 1.15
+
+# ---- Row 3 -----------------------------------------------------------------
+[[keys]]
+label = "Ctrl"
+key = "Ctrl"
+x = 0
+y = 2.3
+w = 1.75
+
+[[keys]]
+label = "Space"
+key = "Space"
+x = 1.9
+y = 2.3
+w = 4.45
+
+# ============================================================================
+#  EXTRA KEYS (off by default). Set enabled = true to show + poll them.
+#  The layout re-fits the window automatically to whatever is enabled.
+# ============================================================================
+
+# Number row above row 1
+[[keys]]
+label = "1"
+key = "1"
+x = 1.75
+y = -1.15
+enabled = false
+
+[[keys]]
+label = "2"
+key = "2"
+x = 2.9
+y = -1.15
+enabled = false
+
+[[keys]]
+label = "3"
+key = "3"
+x = 4.05
+y = -1.15
+enabled = false
+
+[[keys]]
+label = "4"
+key = "4"
+x = 5.2
+y = -1.15
+enabled = false
+
+[[keys]]
+label = "5"
+key = "5"
+x = 6.35
+y = -1.15
+enabled = false
+
+# Left of Q
+[[keys]]
+label = "Tab"
+key = "Tab"
+x = 0
+y = 0
+w = 2.15
+enabled = false
+
+# Right of F
+[[keys]]
+label = "G"
+key = "G"
+x = 6.5
+y = 1.15
+enabled = false
+
+# Right of Space
+[[keys]]
+label = "Alt"
+key = "Alt"
+x = 6.5
+y = 2.3
+enabled = false
+
+# Extra row below Ctrl / Space
+[[keys]]
+label = "Caps"
+key = "CapsLock"
+x = 0
+y = 3.45
+w = 1.75
+enabled = false
+
+[[keys]]
+label = "Z"
+key = "Z"
+x = 1.9
+y = 3.45
+enabled = false
+
+[[keys]]
+label = "X"
+key = "X"
+x = 3.05
+y = 3.45
+enabled = false
+
+[[keys]]
+label = "C"
+key = "C"
+x = 4.2
+y = 3.45
+enabled = false
+
+[[keys]]
+label = "V"
+key = "V"
+x = 5.35
+y = 3.45
+enabled = false
+
+[[keys]]
+label = "B"
+key = "B"
+x = 6.5
+y = 3.45
+enabled = false

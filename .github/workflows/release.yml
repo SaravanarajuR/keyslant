@@ -1,0 +1,27 @@
+# Push a tag like v1.0.0 and this builds keyslant.exe, zips it and attaches it to a GitHub Release.
+#   git tag v1.0.0
+#   git push origin v1.0.0
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: cargo test --release --locked
+      - name: Build and package
+        shell: pwsh
+        run: ./scripts/package.ps1
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "${{ github.ref_name }}" (Get-ChildItem dist -File).FullName --title "KeySlant ${{ github.ref_name }}" --generate-notes

@@ -1,0 +1,40 @@
+[package]
+name = "keyslant"
+version = "1.0.0"
+edition = "2021"
+description = "Tiny keyboard + mouse input overlay for streaming (polling only, CPU rendering)"
+license = "MIT"
+publish = false
+
+# Every version is pinned exactly (=x.y.z). Cargo.lock pins transitive deps too.
+[dependencies]
+# Window + event loop. Default features (X11/Wayland backends) are disabled; only
+# raw-window-handle 0.6 support is needed so softbuffer can present into the window.
+winit = { version = "=0.30.13", default-features = false, features = ["rwh_06"] }
+# Presents a CPU pixel buffer to the window (GDI on Windows). No GPU.
+softbuffer = { version = "=0.4.6", default-features = false }
+# CPU 2D vector drawing (paths, fills, strokes, anti-aliasing). No PNG feature.
+tiny-skia = { version = "=0.11.4", default-features = false, features = ["std", "simd"] }
+# Font parsing; we turn glyph outlines into tiny-skia paths.
+ab_glyph = { version = "=0.2.32" }
+# Config file parsing (read-only).
+serde = { version = "=1.0.229", features = ["derive"] }
+toml = { version = "=0.8.23", default-features = false, features = ["parse"] }
+# Raw Win32 bindings (same Microsoft crate family as `windows`, already used by winit/softbuffer).
+# NOTE: 0.59 (not 0.61+) on purpose: it ships import libs for the GNU toolchain, so no
+# external dlltool/assembler is needed. softbuffer is pinned to 0.4.6 for the same reason.
+windows-sys = { version = "=0.59.0", features = [
+    "Win32_Foundation",
+    "Win32_UI_Input_KeyboardAndMouse", # GetAsyncKeyState
+    "Win32_UI_Input",                  # optional raw-input wheel mode
+    "Win32_UI_WindowsAndMessaging",    # message-only window for raw-input wheel mode
+    "Win32_System_LibraryLoader",      # GetModuleHandleW
+    "Win32_System_Console",            # AttachConsole (console output in release builds)
+] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
